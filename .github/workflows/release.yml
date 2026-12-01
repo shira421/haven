@@ -45,7 +45,7 @@ jobs:
           HAVEN_API_URL="$api" npm run build
       - id: version
         run: echo "version=$(node -p "require('./package.json').version")" >> "$GITHUB_OUTPUT"
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         with:
           name: web-dist
           path: dist
@@ -65,7 +65,7 @@ jobs:
       - run: npm run build
       - name: Browser test (two people, headless Chrome, the real friends server run locally)
         run: npm run test:browser
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         if: failure()
         with:
           name: browser-failure
@@ -113,13 +113,13 @@ jobs:
             gradle :app:assembleDebug
             cp app/build/outputs/apk/debug/app-debug.apk ../Haven-Android.apk
           fi
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         with:
           name: android-apk
           path: Haven-Android.apk
           retention-days: 14
       # For uploading to Google Play by hand, or through play.yml. Not put in the public release.
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         if: hashFiles('Haven-Android.aab') != ''
         with:
           name: android-play-bundle
@@ -189,7 +189,7 @@ jobs:
           grep -q 'HAVEN_SELFTEST.*"loaded":true' ../selftest.log
           grep -q 'HAVEN_SELFTEST.*"bridge":true' ../selftest.log
           grep -q 'HAVEN_SELFTEST t=20.*"errors":\[\]' ../selftest.log
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         if: always()
         with:
           name: ios-app
